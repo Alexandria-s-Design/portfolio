@@ -195,3 +195,82 @@ a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible,[
  .curated-gallery .gallery-object figcaption{font-size:.8rem;padding-top:12px}
 }
 @media(max-width:350px){.curated-gallery .gallery-cover,.curated-gallery .slide>figcaption{padding-inline:18px}.curated-gallery .gallery-cover h3{font-size:31px}.curated-gallery .slide-controls{padding-inline:12px}.curated-gallery .slide-controls button{font-size:.8rem;padding-inline:11px}}
+
+/* CCC case journey. Existing galleries and media retain their own components. */
+.ccc-journey .section-heading{margin-bottom:36px}
+.ccc-journey .case-introduction{max-width:70ch;font-size:1.2rem;line-height:1.65;margin-bottom:36px}
+.ccc-journey .case-facts{margin-bottom:48px}
+.ccc-journey .case-facts dl{display:grid;grid-template-columns:1fr 1fr .9fr 1.25fr;gap:28px}
+.ccc-journey .case-facts dl>div{padding-block:19px 10px}
+.ccc-journey .fact-note{margin:12px 0 0;padding:0}
+.case-system{margin:0}
+.case-system img{display:block;width:100%;height:auto;object-fit:contain}
+.case-system .diagram-mobile{display:none}
+.case-system figcaption{font-size:.9rem;line-height:1.65;color:var(--muted);max-width:86ch;margin-top:18px}
+.case-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px}
+.case-chapters a{display:flex;align-items:flex-start;gap:18px;text-decoration:none;min-height:90px;padding-block:21px;border-top:1px solid #9c9e97;line-height:1.5}
+.case-chapters a>span:first-child{font-size:.82rem;font-variant-numeric:tabular-nums;color:#755817;padding-top:3px}
+.case-chapters strong{display:block;font-size:1.05rem}
+.case-chapters small{display:block;font-size:.9rem;color:var(--muted);margin-top:6px}
+.case-chapters a:hover strong{text-decoration:underline;text-underline-offset:.25em}
+.case-chapter{padding-top:84px;margin-top:42px;border-top:1px solid var(--line);scroll-margin-top:32px}
+.chapter-heading{display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px;margin-bottom:36px}
+.chapter-heading>.eyebrow{padding-top:9px;color:#755817}
+.chapter-heading h3{font-size:clamp(1.9rem,3.1vw,2.65rem);line-height:1.16;letter-spacing:-.035em;max-width:26ch}
+.chapter-heading p:not(.eyebrow){font-size:1.1rem;line-height:1.65;margin-top:21px;max-width:66ch}
+.chapter-evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center;margin-block:44px}
+.chapter-evidence h4,.revision-record h4,.evaluation-record h4{font-size:1.3rem;font-weight:600;line-height:1.35;margin:0 0 18px;letter-spacing:-.015em}
+.chapter-evidence p{font-size:1.05rem;line-height:1.7}
+.chapter-evidence p+p{margin-top:18px}
+.chapter-evidence .source-plate{margin:0}
+.chapter-evidence .source-plate img{padding:20px;background:#eae5db}
+.chapter-evidence .source-plate figcaption{padding:22px 24px}
+.chapter-evidence .source-plate figcaption p{font-size:.95rem}
+.chapter-evidence .map-text ol{margin:0;padding:0 0 4px 22px}.chapter-evidence .map-text li{font-size:1rem;line-height:1.7;margin-bottom:14px}
+.chapter-evidence .source-note{font-size:.88rem;color:var(--muted);margin-top:22px;line-height:1.6}
+.chapter-evidence .source-note strong{display:block;color:var(--ink);margin-bottom:4px}
+.planning-source{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;margin-block:44px}
+.planning-source>img{padding:20px;background:#eae5db}
+.planning-source>figcaption{border:0;padding:28px 32px}
+.planning-source h4{font-size:1.3rem;font-weight:600;line-height:1.35;margin:0 0 18px}
+.planning-source .text-link{font-size:.9rem;line-height:1.5;gap:12px}
+.revision-record{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-block:1px solid var(--line);padding-block:32px;margin-block:44px}
+.revision-record>div>p:first-child{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:#755817;margin-bottom:14px;font-weight:600}
+.revision-record p{font-size:1rem;line-height:1.7}
+.ccc-journey .case-film-block{margin-top:52px}
+.ccc-journey .compact-plate{max-width:960px;margin-inline:auto}
+.ccc-journey .compact-plate img{height:auto;max-height:none}
+.ccc-journey .case-film-block .evidence-heading,.ccc-journey .walkthrough-heading{max-width:76ch}
+.project-throughline{display:grid;grid-template-columns:230px 1fr;gap:52px;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.project-throughline h4{font-size:.9rem;line-height:1.6;font-weight:600;margin:0}
+.project-throughline p{font-size:1rem;line-height:1.7;max-width:76ch}
+.evaluation-record{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;margin-top:58px;padding-top:36px;border-top:2px solid var(--gold)}
+.evaluation-record .eyebrow{margin-bottom:16px;color:#755817}
+.evaluation-record p{font-size:1rem;line-height:1.7}
+.evaluation-record dl>div{padding-block:18px;border-top:1px solid var(--line)}
+.evaluation-record dl>div:first-child{padding-top:0;border-top:0}
+.evaluation-record dt{font-size:1rem;font-weight:600;line-height:1.6;margin-bottom:7px}
+.evaluation-record dd{font-size:1rem;line-height:1.7}
+.case-handoff{padding-block:76px 82px;border-top:1px solid var(--line);background:var(--white)}
+.case-handoff .handoff-heading{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:end;margin-bottom:38px}
+.case-handoff h2{font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin-top:20px;max-width:27ch}
+.case-handoff .handoff-heading>p{font-size:1.05rem;line-height:1.7;max-width:55ch}
+.case-handoff .case-system figcaption{max-width:85ch}
+@media(max-width:1050px){.ccc-journey .case-facts dl{gap:22px}.chapter-heading,.project-throughline{grid-template-columns:190px minmax(0,1fr);gap:34px}.chapter-evidence,.evaluation-record{gap:40px}.case-handoff .handoff-heading{gap:48px}}
+@media(max-width:1000px){.case-system .diagram-desktop{display:none}.case-system .diagram-mobile{display:block;width:min(100%,400px);margin-inline:auto}.ccc-journey .case-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .ccc-journey .case-introduction{font-size:1.1rem;margin-bottom:26px}
+ .ccc-journey .case-facts{margin-bottom:34px}.ccc-journey .case-facts dl{gap:0 22px}.ccc-journey .case-facts dl>div:last-child{grid-column:auto}.ccc-journey .case-facts dl>div{padding-block:16px}
+ .ccc-journey .fact-note{margin-top:6px}.case-system figcaption{font-size:.9rem}
+ .case-chapters{display:block;margin-top:28px}.case-chapters a{min-height:0;padding-block:18px;gap:17px}.case-chapters strong{font-size:1rem}.case-chapters small{font-size:.9rem}
+ .case-chapter{padding-top:48px;margin-top:28px}.chapter-heading{display:block;margin-bottom:29px}.chapter-heading>.eyebrow{padding:0;margin-bottom:18px}.chapter-heading h3{font-size:1.9rem;max-width:24ch}.chapter-heading p:not(.eyebrow){font-size:1.05rem;margin-top:20px}
+ .chapter-evidence{display:flex;flex-direction:column;gap:30px;align-items:stretch;margin-block:32px}.chapter-evidence p{font-size:1rem}.chapter-evidence h4,.revision-record h4,.evaluation-record h4{font-size:1.2rem}
+ .chapter-evidence .source-plate img{padding:12px}.chapter-evidence .source-plate figcaption{padding:20px 18px}.chapter-evidence .source-note{font-size:.86rem}
+ .revision-record{display:block;margin-block:32px;padding-block:26px}.revision-record>div+div{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+ .project-throughline{display:block;margin-top:32px;padding-top:25px}.project-throughline h4{margin-bottom:12px}
+ .evaluation-record{display:block;margin-top:40px;padding-top:28px}.evaluation-record dl{margin-top:30px}.evaluation-record dd{font-size:.95rem}
+ .case-handoff{padding-block:52px 58px}.case-handoff .handoff-heading{display:block;margin-bottom:30px}.case-handoff h2{font-size:2rem;max-width:22ch}.case-handoff .handoff-heading>p{font-size:1rem;margin-top:24px}
+}
+@media(max-width:760px){.chapter-evidence .source-plate{order:-1}}
+@media(max-width:350px){.chapter-heading h3{font-size:1.8rem}.case-handoff h2{font-size:1.9rem}}
+@media(max-width:760px){.planning-source{display:block;margin-block:32px}.planning-source>img{padding:12px}.planning-source>figcaption{border-top:1px solid var(--line);padding:22px 20px}.planning-source h4{font-size:1.2rem}}
