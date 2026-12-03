@@ -143,8 +143,9 @@
     allowedAssets = new Set(Object.keys(manifest));
     const map = assetMap;
     // Small excerpts and the application script load before replacing the login.
-    // Films load only when selected, through the same authenticated allowlist.
-    const loads = await Promise.allSettled(Object.keys(manifest).filter(name => !deferred.has(name)).map(name => loadAsset(name)));
+    // All films, including compatibility aliases absent from this revision, load
+    // only when selected through the same authenticated allowlist.
+    const loads = await Promise.allSettled(Object.keys(manifest).filter(name => !deferred.has(name) && !/\.mp4$/i.test(name)).map(name => loadAsset(name)));
     const failed = loads.find(result => result.status === 'rejected');
     if (failed) throw failed.reason;
     window.reviewAssetMap = map;
