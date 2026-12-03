@@ -53,6 +53,11 @@
     if (assetMap[name]) return assetMap[name];
     const currentGeneration = generation;
     const controller = new AbortController();
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 120000);
     assetControllers.add(controller);
     const pending = (async () => {
       try {
@@ -65,8 +70,10 @@
         return url;
       } catch (error) {
         if (error.status === 401 && currentGeneration === generation) await lockReview('Your review session has ended. Enter the password to continue.');
+        if (timedOut) throw new Error('The sample took too long to load. Please try again.');
         throw error;
       } finally {
+        clearTimeout(timeout);
         assetControllers.delete(controller);
         if (pendingAssets.get(name) === pending) pendingAssets.delete(name);
       }
