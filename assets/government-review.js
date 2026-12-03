@@ -94,6 +94,40 @@
     document.getElementById('review-password')?.focus();
   }
 
+  async function loadRevisionStyles(doc) {
+    const requested = doc.querySelector('link[data-review-stylesheet]');
+    if (!requested) return; // Compatible with earlier protected revisions.
+    const url = new URL(requested.getAttribute('href'), location.origin);
+    if (url.origin !== location.origin || url.pathname !== '/assets/government-review.css') {
+      throw new Error('The review could not load. Please try again.');
+    }
+    const existing = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(link => link.href === url.href && link.sheet);
+    if (!existing) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.dataset.reviewActiveStyle = '';
+      await new Promise((resolve, reject) => {
+        const fail = () => {
+          clearTimeout(timeout);
+          link.remove();
+          reject(new Error('The review style could not load. Please try again.'));
+        };
+        const timeout = setTimeout(fail, 20000);
+        link.onload = () => {
+          clearTimeout(timeout);
+          document.querySelectorAll('link[data-review-active-style]').forEach(previous => {
+            if (previous !== link) previous.remove();
+          });
+          resolve();
+        };
+        link.onerror = fail;
+        link.href = url.href;
+        document.head.append(link);
+      });
+    }
+    requested.remove();
+  }
+
   async function unlock(password) {
     const auth = await (await call('/login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password })
@@ -104,6 +138,7 @@
     const manifest = await manifestResponse.json();
     if (!manifest['app.js']) throw new Error('The review could not load. Please try again.');
     const doc = new DOMParser().parseFromString(html, 'text/html');
+    await loadRevisionStyles(doc);
     const deferred = new Set(Array.from(doc.querySelectorAll('[data-review-video]'), element => element.dataset.reviewVideo));
     allowedAssets = new Set(Object.keys(manifest));
     const map = assetMap;

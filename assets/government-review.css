@@ -274,3 +274,64 @@ a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible,[
 @media(max-width:760px){.chapter-evidence .source-plate{order:-1}}
 @media(max-width:350px){.chapter-heading h3{font-size:1.8rem}.case-handoff h2{font-size:1.9rem}}
 @media(max-width:760px){.planning-source{display:block;margin-block:32px}.planning-source>img{padding:12px}.planning-source>figcaption{border-top:1px solid var(--line);padding:22px 20px}.planning-source h4{font-size:1.2rem}}
+
+/* CCC editorial case spread. Scoped to the Army case; source media retain native geometry. */
+.ccc-magazine .ccc-opening{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"film identity" "film role";column-gap:52px;align-items:start}
+.ccc-magazine .ccc-identity{grid-area:identity}.ccc-magazine .ccc-opening-film{grid-area:film;min-width:0}.ccc-magazine .ccc-opening-role{grid-area:role}
+.ccc-magazine .ccc-identity .eyebrow{margin-bottom:24px}.ccc-magazine .ccc-institution{font-size:.82rem;line-height:1.6;color:var(--muted);margin-bottom:17px}
+.ccc-magazine #ccc-title{font-size:clamp(2.5rem,3.4vw,3.2rem);line-height:1.06;letter-spacing:-.045em;margin:0;max-width:13ch;font-weight:600}
+.ccc-magazine .ccc-format{font-size:.95rem;margin-top:15px;color:var(--muted)}
+.ccc-magazine .ccc-opening-film .transcript{margin-top:18px}.ccc-magazine .ccc-opening-film .transcript summary{font-size:.9rem;padding:18px 20px}
+.ccc-magazine .ccc-opening-role{padding-top:28px}.ccc-magazine .ccc-opening-role>p{font-size:1rem;line-height:1.65;margin:0 0 22px}
+.ccc-magazine .ccc-role strong{font-weight:600}.ccc-magazine .ccc-role span{font-size:.86rem;color:var(--muted)}
+.ccc-magazine .ccc-scope{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;border-top:1px solid var(--line);padding-top:21px;margin:0}
+.ccc-magazine .ccc-scope dt{font-size:.76rem;color:var(--muted);line-height:1.5;margin-bottom:6px}.ccc-magazine .ccc-scope dd{font-size:1.12rem;line-height:1.4;font-weight:600}
+.ccc-magazine .ccc-opening-role .ccc-scope-note{font-size:.8rem;line-height:1.65;color:var(--muted);margin:16px 0 0}
+.ccc-magazine .ccc-editorial-quote{margin:84px 0 0;padding:36px 0 36px 42px;border-left:3px solid var(--gold);max-width:1010px}
+.ccc-magazine .ccc-editorial-quote .eyebrow{color:#755817;margin:0 0 24px}.ccc-magazine .ccc-editorial-quote blockquote{margin:0}
+.ccc-magazine .ccc-editorial-quote blockquote p{font-size:clamp(1.55rem,2.45vw,2.2rem);line-height:1.4;letter-spacing:-.02em;max-width:48ch;font-weight:400;margin:0}
+.ccc-magazine .quote-source{font-size:.82rem;color:var(--muted);margin:22px 0 14px}.ccc-magazine .ccc-editorial-quote .text-link{font-size:.85rem}
+.ccc-magazine .ccc-method{margin-top:82px;padding-top:52px;border-top:1px solid var(--line)}
+.ccc-magazine .ccc-method-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:36px}
+.ccc-magazine .ccc-method-intro h3{font-size:clamp(1.75rem,2.6vw,2.4rem);line-height:1.18;letter-spacing:-.03em;margin:18px 0 0;max-width:23ch}
+.ccc-magazine .ccc-method-intro>div>p:not(.eyebrow){font-size:1rem;line-height:1.7}.ccc-magazine .ccc-method-intro .method-thread{font-size:.87rem!important;color:var(--muted);margin-top:20px}.ccc-magazine .method-thread strong{color:var(--ink)}
+.ccc-magazine .method-viewer{border:1px solid #b9beb8;background:var(--white);min-width:0}
+.ccc-magazine .method-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #b9beb8;padding:0 18px;background:var(--paper)}
+.ccc-magazine .method-choices button{font:inherit;font-size:.95rem;line-height:1.4;text-align:left;padding:21px 14px 19px;background:none;color:var(--ink);border:0;border-bottom:3px solid transparent;cursor:pointer;min-height:67px}
+.ccc-magazine .method-choices button span{font-size:.75rem;margin-right:7px;color:#755817}.ccc-magazine .method-choices button[aria-pressed=true]{border-bottom-color:#8e6a16;font-weight:600}.ccc-magazine .method-choices button:hover{background:#eee7d9}.ccc-magazine .method-choices button:focus-visible{outline-offset:-6px}
+.ccc-magazine .method-panel{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center;gap:48px;padding:34px 38px;min-height:414px}
+.ccc-magazine .method-object{margin:0;min-width:0}.ccc-magazine .method-object img{display:block;width:100%;height:300px;object-fit:contain;object-position:center;background:#eee9e0;padding:12px}
+.ccc-magazine .method-object figcaption{font-size:.76rem;line-height:1.6;color:var(--muted);padding-top:12px}
+.ccc-magazine .method-copy .eyebrow{font-size:.68rem;line-height:1.7;color:#755817;letter-spacing:.065em;margin-bottom:17px}
+.ccc-magazine .method-copy h4{font-size:1.6rem;line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:0 0 20px;max-width:25ch}
+.ccc-magazine .method-copy>p:not(.eyebrow){font-size:1rem;line-height:1.7;margin-bottom:24px}.ccc-magazine .method-copy .text-link{font-size:.86rem;line-height:1.5;gap:12px}
+.ccc-magazine .method-viewer .slide-controls{border-top:1px solid #b9beb8;border-bottom:0;padding:17px 24px;background:var(--paper)}
+.ccc-magazine .ccc-full-map,.ccc-magazine .original-excerpt{border-block:1px solid var(--line);margin-top:25px}
+.ccc-magazine .ccc-full-map summary,.ccc-magazine .original-excerpt summary{cursor:pointer;font-size:.95rem;line-height:1.6;padding:21px 4px;font-weight:600}
+.ccc-magazine .ccc-full-map-body{padding:12px 0 24px;max-width:960px;margin-inline:auto}.ccc-magazine .ccc-full-map-body .case-system figcaption{font-size:.9rem}
+.ccc-magazine .ccc-originals{margin-top:76px}.ccc-magazine .ccc-originals .evidence-heading{max-width:76ch;margin-bottom:30px}
+.ccc-magazine .ccc-source-records{margin-top:70px}.ccc-magazine .ccc-source-records>.evidence-heading{max-width:76ch;margin-bottom:26px}
+.ccc-magazine .ccc-evidence-record{border-top:1px solid #b2b7af;scroll-margin-top:30px}.ccc-magazine .ccc-evidence-record:last-child{border-bottom:1px solid #b2b7af}
+.ccc-magazine .ccc-evidence-record>summary{display:list-item;position:relative;padding:26px 22px 26px 5px;cursor:pointer;line-height:1.5;list-style-position:inside}
+.ccc-magazine .ccc-evidence-record>summary .record-number{display:inline-block;font-size:.8rem;color:#755817;vertical-align:top;margin:5px 24px 0 13px}
+.ccc-magazine .ccc-evidence-record>summary>span:last-child{display:inline-block;vertical-align:top;max-width:calc(100% - 100px)}
+.ccc-magazine .ccc-evidence-record>summary strong{display:block;font-size:1.18rem;font-weight:600}.ccc-magazine .ccc-evidence-record>summary small{display:block;font-size:.9rem;color:var(--muted);margin-top:7px}
+.ccc-magazine .ccc-record-body{margin:0;padding:28px 0 48px;border:0}.ccc-magazine .ccc-record-body .chapter-heading{display:block;max-width:78ch;margin-bottom:30px}
+.ccc-magazine .ccc-record-body .chapter-heading>.eyebrow{display:none}.ccc-magazine .ccc-record-body .chapter-heading h3{font-size:1.75rem;max-width:36ch}.ccc-magazine .ccc-record-body .chapter-heading p{font-size:1rem}
+.ccc-magazine .original-excerpt{margin:0;align-self:start}.ccc-magazine .original-excerpt-body .source-plate{margin:0}.ccc-magazine .original-excerpt-body>p{font-size:.95rem;padding:18px 0;margin:0}
+.ccc-magazine .ccc-source-records+.text-link{margin-top:34px}
+@media(max-width:1100px){.ccc-magazine .ccc-opening{column-gap:32px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.ccc-magazine #ccc-title{font-size:2.5rem}.ccc-magazine .method-panel{gap:30px;padding:28px}.ccc-magazine .method-choices{padding-inline:10px}.ccc-magazine .method-choices button{padding-inline:10px;font-size:.85rem}.ccc-magazine .method-choices button span{display:block;margin:0 0 4px}}
+@media(max-width:900px){.ccc-magazine .ccc-opening{grid-template-columns:1fr;grid-template-areas:"identity" "film" "role"}.ccc-magazine .ccc-identity{margin-bottom:30px}.ccc-magazine #ccc-title{font-size:clamp(2.4rem,6vw,3.2rem);max-width:18ch}.ccc-magazine .ccc-opening-role{padding-top:30px;max-width:70ch}.ccc-magazine .ccc-identity .eyebrow{margin-bottom:20px}.ccc-magazine .ccc-method-intro{gap:30px}.ccc-magazine .method-panel{gap:28px;grid-template-columns:1fr 1fr}.ccc-magazine .method-copy h4{font-size:1.35rem}}
+@media(max-width:760px){
+ .ccc-magazine .ccc-institution{font-size:.8rem}.ccc-magazine .ccc-opening-film .media-load{padding:18px}.ccc-magazine .ccc-opening-film .transcript summary{font-size:.86rem;padding:17px 16px}
+ .ccc-magazine .ccc-opening-role>p{font-size:1rem}.ccc-magazine .ccc-scope{gap:18px}.ccc-magazine .ccc-scope dt{font-size:.73rem}.ccc-magazine .ccc-scope dd{font-size:1.05rem}
+ .ccc-magazine .ccc-editorial-quote{margin-top:48px;padding:25px 0 25px 22px}.ccc-magazine .ccc-editorial-quote .eyebrow{font-size:.65rem;line-height:1.7;margin-bottom:19px}.ccc-magazine .ccc-editorial-quote blockquote p{font-size:1.55rem;line-height:1.45}.ccc-magazine .quote-source{line-height:1.65;font-size:.76rem}
+ .ccc-magazine .ccc-method{margin-top:48px;padding-top:34px}.ccc-magazine .ccc-method-intro{display:block;margin-bottom:25px}.ccc-magazine .ccc-method-intro h3{font-size:1.85rem}.ccc-magazine .ccc-method-intro>div+div{margin-top:22px}
+ .ccc-magazine .method-choices{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px}.ccc-magazine .method-choices button{font-size:.83rem;padding:12px 8px;min-height:63px}.ccc-magazine .method-choices button span{font-size:.68rem}
+ .ccc-magazine .method-panel{display:flex;flex-direction:column;align-items:stretch;padding:20px 18px 25px;gap:25px;min-height:0}.ccc-magazine .method-object img{height:210px;padding:8px}.ccc-magazine .method-object figcaption{font-size:.73rem;line-height:1.55}
+ .ccc-magazine .method-copy h4{font-size:1.35rem;line-height:1.25;margin-bottom:17px}.ccc-magazine .method-copy .eyebrow{font-size:.64rem;margin-bottom:14px}.ccc-magazine .method-copy>p:not(.eyebrow){font-size:.95rem;line-height:1.65}.ccc-magazine .method-copy .text-link{font-size:.84rem}
+ .ccc-magazine .method-viewer .slide-controls{padding:15px 13px;gap:12px}.ccc-magazine .method-viewer .slide-controls button{font-size:.82rem;padding:11px 13px;min-width:0}.ccc-magazine .method-viewer .slide-controls [role=status]{font-size:.8rem}
+ .ccc-magazine .ccc-full-map summary{font-size:.9rem;padding:18px 4px}.ccc-magazine .ccc-originals{margin-top:48px}.ccc-magazine .ccc-source-records{margin-top:48px}
+ .ccc-magazine .ccc-evidence-record>summary{padding:22px 0}.ccc-magazine .ccc-evidence-record>summary .record-number{margin:3px 10px 0 5px}.ccc-magazine .ccc-evidence-record>summary>span:last-child{max-width:calc(100% - 66px)}.ccc-magazine .ccc-evidence-record>summary strong{font-size:1.05rem}.ccc-magazine .ccc-evidence-record>summary small{font-size:.85rem}
+ .ccc-magazine .ccc-record-body .chapter-heading h3{font-size:1.55rem}.ccc-magazine .ccc-record-body{padding-top:18px}.ccc-magazine .original-excerpt{margin-top:0}
+}
