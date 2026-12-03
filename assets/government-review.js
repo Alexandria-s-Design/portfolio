@@ -4,6 +4,11 @@
   let token = '';
   let objects = [];
   let expiryTimer;
+  let generation = 0;
+  let allowedAssets = new Set();
+  let assetMap = {};
+  const pendingAssets = new Map();
+  const assetControllers = new Set();
   const loginBody = document.body.innerHTML;
   const initialTitle = document.title;
   const initialClass = document.body.className;
@@ -22,11 +27,52 @@
   }
 
   function release() {
+    generation += 1;
+    assetControllers.forEach(controller => controller.abort());
+    assetControllers.clear();
+    pendingAssets.clear();
+    allowedAssets.clear();
     document.querySelectorAll('video,audio').forEach(media => media.pause());
     objects.forEach(url => URL.revokeObjectURL(url));
     objects = [];
-    window.reviewAssetMap = {};
+    assetMap = {};
+    window.reviewAssetMap = assetMap;
+    window.loadReviewAsset = undefined;
     clearTimeout(expiryTimer);
+  }
+
+  async function loadAsset(name, options = {}) {
+    if (!token || !allowedAssets.has(name)) throw new Error('Please unlock the review page to view this sample.');
+    if (pendingAssets.has(name)) return pendingAssets.get(name);
+    if (options.refresh && assetMap[name]) {
+      const previous = assetMap[name];
+      URL.revokeObjectURL(previous);
+      objects = objects.filter(url => url !== previous);
+      delete assetMap[name];
+    }
+    if (assetMap[name]) return assetMap[name];
+    const currentGeneration = generation;
+    const controller = new AbortController();
+    assetControllers.add(controller);
+    const pending = (async () => {
+      try {
+        const response = await call('/files/' + name.split('/').map(encodeURIComponent).join('/'), { signal: controller.signal });
+        const blob = await response.blob();
+        if (currentGeneration !== generation || !token) throw new Error('Your review session has ended.');
+        const url = URL.createObjectURL(blob);
+        objects.push(url);
+        assetMap[name] = url;
+        return url;
+      } catch (error) {
+        if (error.status === 401 && currentGeneration === generation) await lockReview('Your review session has ended. Enter the password to continue.');
+        throw error;
+      } finally {
+        assetControllers.delete(controller);
+        if (pendingAssets.get(name) === pending) pendingAssets.delete(name);
+      }
+    })();
+    pendingAssets.set(name, pending);
+    return pending;
   }
 
   async function lockReview(message = 'Review page locked.') {
@@ -50,18 +96,17 @@
     const html = await htmlResponse.text();
     const manifest = await manifestResponse.json();
     if (!manifest['app.js']) throw new Error('The review could not load. Please try again.');
-    const map = {};
-    // Review assets are small selected extracts. Authenticate every request;
-    // never publish persistent file URLs or place the password in a URL.
-    const loads = await Promise.allSettled(Object.keys(manifest).map(async name => {
-      const response = await call('/files/' + name.split('/').map(encodeURIComponent).join('/'));
-      const url = URL.createObjectURL(await response.blob());
-      objects.push(url); map[name] = url;
-    }));
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const deferred = new Set(Array.from(doc.querySelectorAll('[data-review-video]'), element => element.dataset.reviewVideo));
+    allowedAssets = new Set(Object.keys(manifest));
+    const map = assetMap;
+    // Small excerpts and the application script load before replacing the login.
+    // Films load only when selected, through the same authenticated allowlist.
+    const loads = await Promise.allSettled(Object.keys(manifest).filter(name => !deferred.has(name)).map(name => loadAsset(name)));
     const failed = loads.find(result => result.status === 'rejected');
     if (failed) throw failed.reason;
     window.reviewAssetMap = map;
-    const doc = new DOMParser().parseFromString(html, 'text/html');
+    window.loadReviewAsset = loadAsset;
     doc.querySelectorAll('script').forEach(script => script.remove());
     for (const element of doc.querySelectorAll('[src],[poster],a[data-file]')) {
       for (const attr of ['src', 'poster']) {
