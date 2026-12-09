@@ -169,7 +169,7 @@
     }
     document.body.innerHTML = doc.body.innerHTML;
     document.body.className = doc.body.className;
-    document.title = 'Leadership development partner review | Alexandria’s Design';
+    document.title = 'Facilitation and training partner review | Alexandria’s Design';
     document.getElementById('review-lock')?.addEventListener('click', () => lockReview());
     const script = document.createElement('script');
     script.src = map['app.js'];
